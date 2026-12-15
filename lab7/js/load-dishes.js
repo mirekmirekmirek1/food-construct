@@ -5,10 +5,10 @@
 
 const API_DESCRIPTION_URL = 'api.json';
 
-// Папка с картинками блюд (относительно страницы lab7).
+
 const IMAGE_FOLDER = '../images/menu/';
 
-// Сюда попадают блюда после загрузки. Используется в order.js.
+
 let dishes = [];
 
 async function readJson(url) {
@@ -24,7 +24,7 @@ async function readJson(url) {
 async function loadDishes() {
     const api = await readJson(API_DESCRIPTION_URL);
 
-    // Ищем в описании API запрос, который отдаёт все блюда.
+   
     const endpoint = api.endpoints.find(
         (item) => item.method === 'GET' && item.path.endsWith('/dishes')
     );
@@ -33,7 +33,7 @@ async function loadDishes() {
         throw new Error('В api.json нет запроса для списка блюд');
     }
 
-    // '/labs/api/dishes' -> 'labs/api/dishes.json' (путь внутри папки lab7).
+   
     const data = await readJson(`${endpoint.path.slice(1)}.json`);
 
     if (!Array.isArray(data)) {
